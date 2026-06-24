@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Workshop & Fitness School Hub</title>
+    <style>
+        :root {
+            --bg: #e0e8f5;
+            --primary: #3b82f6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --orange: #f97316;
+            --text: #334155;
+            /* 3D Neumorphic Shadows */
+            --convex-shadow: 8px 8px 16px #be99cc40, -8px -8px 16px #ffffff;
+            --concave-shadow: inset 6px 6px 12px #cbd5e1, inset -6px -6px 12px #ffffff;
+            --button-shadow: 4px 4px 8px #cbd5e1, -4px -4px 8px #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 1400px; /* Widened to fit three columns comfortably */
+            margin: 0 auto;
+        }
+
+        /* 3D Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg);
+            padding: 20px 30px;
+            border-radius: 20px;
+            box-shadow: var(--convex-shadow);
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            color: #1e3a8a;
+        }
+
+        .status-badge {
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            box-shadow: var(--button-shadow);
+            transition: all 0.3s ease;
+        }
+
+        .online { background: #dcfce7; color: var(--success); border: 1px solid #bbf7d0; }
+        .offline { background: #fee2e2; color: var(--danger); border: 1px solid #fecaca; }
+
+        /* 3-Column Grid Framework */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 1100px) {
+            .grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 750px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+
+        /* 3D Card Look */
+        .card {
+            background: var(--bg);
+            padding: 25px;
+            border-radius: 24px;
+            box-shadow: var(--convex-shadow);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            display: flex;
+            flex-direction: column;
+        }
+
+        h2 { 
+            margin-top: 0; 
+            color: #1e3a8a; 
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px white;
+        }
+
+        h3 {
+            color: #475569;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
+            margin-left: 4px;
+        }
+
+        /* 3D Pressed Inputs */
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 16px;
+            margin: 6px 0 16px 0;
+            box-sizing: border-box;
+            border: none;
+            background: var(--bg);
+            border-radius: 12px;
+            box-shadow: var(--concave-shadow);
+            font-size: 0.95rem;
+            color: var(--text);
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            box-shadow: inset 4px 4px 8px #b8c2cc, inset -4px -4px 8px #ffffff;
+        }
+
+        /* 3D Pop-out Buttons */
+        button {
+            background: var(--bg);
+            color: var(--primary);
+            border: 1px solid rgba(255,255,255,0.8);
+            padding: 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: var(--button-shadow);
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 6px 6px 12px #cbd5e1, -6px -6px 12px #ffffff;
+        }
+
+        button:active {
+            transform: translateY(1px);
+            box-shadow: var(--concave-shadow);
+        }
+
+        /* Lists Displaying as Raised Blocks */
+        .list-container {
+            margin-top: 25px;
+            max-height: 350px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .list-item {
+            background: var(--bg);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 16px;
+            box-shadow: var(--convex-shadow);
+            border: 1px solid rgba(255,255,255,0.6);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            border-bottom: 1px dashed #cbd5e1;
+            padding-bottom: 5px;
+            margin-bottom: 5px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            background: #cbd5e1;
+            color: #334155;
+            box-shadow: inset 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .expense { color: var(--danger); font-weight: bold; }
+        .income { color: var(--success); font-weight: bold; }
+        .workout-color { color: var(--orange); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🛠️ Workshop & Fitness Hub</h1>
+        <div id="network-status" class="status-badge online">Checking Mode...</div>
+    </header>
+
+    <div class="grid">
+        <!-- 1. BUDGET TRACKER -->
+        <div class="card">
+            <h2>💰 Class Materials Budget</h2>
+            <form id="budget-form">
+                <label>Class/Course Name</label>
+                <input type="text" id="budget-class" placeholder="e.g., Grade 10 Carpentry" required>
+                
+                <label>Item / Material Description</label>
+                <input type="text" id="budget-desc" placeholder="e.g., Oak Planks, Safety Goggles" required>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label>Amount ($)</label>
+                        <input type="number" id="budget-amount" placeholder="0.00" step="0.01" required>
+                    </div>
+                    <div>
+                        <label>Type</label>
+                        <select id="budget-type">
+                            <option value="expense">Expense (Buying)</option>
+                            <option value="income">Income (Fees/Sales)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" style="width: 100%; color: var(--primary);">Post Transaction</button>
+            </form>
+
+            <h3 style="margin-top: 25px;">Remaining Balance: <span id="total-balance">$0</span></h3>
+            <div class="list-container" id="budget-list"></div>
+        </div>
+
+        <!-- 2. WORKSHOP DIARY -->
+        <div class="card">
+            <h2>📖 Workshop Lesson Diary</h2>
+            <form id="diary-form">
+                <label>Class & Student / Team Name</label>
+                <input type="text" id="diary-student" placeholder="e.g., Team A - Advanced Welding" required>
+
+                <label>Today's Project / Topic</label>
+                <input type="text" id="diary-topic" placeholder="e.g., Chair Frame / Arc Practice" required>
+
+                <label>Daily Progress Logs & Notes</label>
+                <textarea id="diary-entry" rows="3" placeholder="Document what was accomplished, tool issues, etc..." required></textarea>
+                
+                <button type="submit" style="width: 100%; color: var(--primary);">Save Diary Log</button>
+            </form>
+
+            <div class="list-container" id="diary-list"></div>
+        </div>
+
+        <!-- 3. FITNESS TRACKER (NEW FEATURE) -->
+        <div class="card">
+            <h2> Student Fitness Tracker</h2>
+            <form id="fitness-form">
+                <label>Student / Group Name</label>
+                <input type="text" id="fit-name" placeholder="e.g., Alex Johnson / Period 3 PE" required>
+
+                <label>Activity / Workout Type</label>
+                <select id="fit-type">
+                    <option value="Strength Training">🏋️‍♂️ Strength Training</option>
+                    <option value="Cardio / Running">🏃‍♂️ Cardio / Running</option>
+                    <option value="Stretching / Mobility">🧘‍♂️ Stretching & Mobility</option>
+                    <option value="Workshop Ergonomics">🛠️ Manual Labor / Ergonomics</option>
+                </select>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label>Duration (mins)</label>
+                        <input type="number" id="fit-duration" placeholder="30" min="1" required>
+                    </div>
+                    <div>
+                        <label>Intensity Level</label>
+                        <select id="fit-intensity">
+                            <option value="Light">Low (Warmup)</option>
+                            <option value="Moderate">Moderate (Steady)</option>
+                            <option value="Vigorous">High (Intense)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" style="width: 100%; color: var(--orange);">Log Workout</button>
+            </form>
+
+            <div class="list-container" id="fitness-list"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Local storage data initialization
+    let budgetData = JSON.parse(localStorage.getItem('sch_3d_budget')) || [];
+    let diaryData = JSON.parse(localStorage.getItem('sch_3d_diary')) || [];
+    let fitnessData = JSON.parse(localStorage.getItem('sch_3d_fitness')) || []; // New store
+
+    // --- Dynamic Network Detection ---
+    function checkNetwork() {
+        const badge = document.getElementById('network-status');
+        if (navigator.onLine) {
+            badge.textContent = "🟢 Online Mode";
+            badge.className = "status-badge online";
+            cloudSync();
+        } else {
+            badge.textContent = "🔴 Offline Mode (Local)";
+            badge.className = "status-badge offline";
+        }
+    }
+    window.addEventListener('online', checkNetwork);
+    window.addEventListener('offline', checkNetwork);
+
+    function cloudSync() {
+        console.log("System Status: Synchronized safely with local cache.");
+    }
+
+    // --- Budget Tracking Engine ---
+    const bForm = document.getElementById('budget-form');
+    bForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const className = document.getElementById('budget-class').value;
+        const desc = document.getElementById('budget-desc').value;
+        const amount = parseFloat(document.getElementById('budget-amount').value);
+        const type = document.getElementById('budget-type').value;
+
+        budgetData.unshift({ className, desc, amount, type, date: new Date().toLocaleDateString() });
+        localStorage.setItem('sch_3d_budget', JSON.stringify(budgetData));
+        
+        bForm.reset();
+        renderBudget();
+        cloudSync();
+    });
+
+    function renderBudget() {
+        const container = document.getElementById('budget-list');
+        const balanceEl = document.getElementById('total-balance');
+        container.innerHTML = '';
+        let balance = 0;
+
+        budgetData.forEach(item => {
+            const isExpense = item.type === 'expense';
+            balance += isExpense ? -item.amount : item.amount;
+
+            container.innerHTML += `
+                <div class="list-item">
+                    <div class="item-header">
+                        <span>${item.desc}</span>
+                        <span class="${item.type}">${isExpense ? '-' : '+'}$${item.amount.toFixed(2)}</span>
+                    </div>
+                    <div><span class="tag">🏫 ${item.className}</span></div>
+                    <small style="color: #64748b; margin-top:5px;">📅 recorded: ${item.date}</small>
+                </div>
+            `;
+        });
+
+        balanceEl.textContent = (balance >= 0 ? '$' : '-$') + Math.abs(balance).toFixed(2);
+        balanceEl.className = balance >= 0 ? 'income' : 'expense';
+    }
+
+    // --- Lesson Diary Engine ---
+    const dForm = document.getElementById('diary-form');
+    dForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const student = document.getElementById('diary-student').value;
+        const topic = document.getElementById('diary-topic').value;
+        const log = document.getElementById('diary-entry').value;
+
+        diaryData.unshift({ student, topic, log, timestamp: new Date().toLocaleString() });
+        localStorage.setItem('sch_3d_diary', JSON.stringify(diaryData));
+
+        dForm.reset();
+        renderDiary();
+        cloudSync();
+    });
+
+    function renderDiary() {
+        const container = document.getElementById('diary-list');
+        container.innerHTML = '';
+
+        diaryData.forEach(entry => {
+            container.innerHTML += `
+                <div class="list-item">
+                    <div class="item-header">
+                        <span style="color:#1e3a8a;">⚙️ ${entry.topic}</span>
+                    </div>
+                    <div style="margin: 3px 0 8px 0;">
+                        <span class="tag">👤 ${entry.student}</span>
+                    </div>
+                    <p style="margin: 0; font-size: 0.95rem; line-height: 1.4;">${entry.log}</p>
+                    <small style="color: #64748b; margin-top: 8px; text-align: right; display:block;">⏱️ ${entry.timestamp}</small>
+                </div>
+            `;
+        });
+    }
+
+    // --- Fitness Tracking Engine (NEW) ---
+    const fForm = document.getElementById('fitness-form');
+    fForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('fit-name').value;
+        const type = document.getElementById('fit-type').value;
+        const duration = document.getElementById('fit-duration').value;
+        const intensity = document.getElementById('fit-intensity').value;
+
+        fitnessData.unshift({ name, type, duration, intensity, timestamp: new Date().toLocaleString() });
+        localStorage.setItem('sch_3d_fitness', JSON.stringify(fitnessData));
+
+        fForm.reset();
+        renderFitness();
+        cloudSync();
+    });
+
+    function renderFitness() {
+        const container = document.getElementById('fitness-list');
+        container.innerHTML = '';
+
+        fitnessData.forEach(workout => {
+            container.innerHTML += `
+                <div class="list-item">
+                    <div class="item-header">
+                        <span class="workout-color">${workout.type}</span>
+                        <span style="color: #475569;">⏱️ ${workout.duration}m</span>
+                    </div>
+                    <div style="margin: 3px 0 5px 0; display: flex; gap: 5px;">
+                        <span class="tag">👤 ${workout.name}</span>
+                        <span class="tag" style="background: #ffedd5; color: #ea580c;">🔥 ${workout.intensity}</span>
+                    </div>
+                    <small style="color: #64748b; margin-top: 4px; text-align: right; display:block;">📅 logged: ${workout.timestamp}</small>
+                </div>
+            `;
+        });
+    }
+    // Execution on page load
+    checkNetwork();
+    renderBudget();
+    renderDiary();
+    renderFitness();
+</script>
+
+</body>
+</html>
